@@ -1,0 +1,4 @@
+tc_id,tc_name,url,assignment_name,description,allow_submissions_from,due_date,cut_off_date,click,expected_result
+TC-003-001,Create valid Assignment,/course/modedit.php?add=assign&course=2&section=0&return=0,TC003_001_Assignment_hop_le,,,,,save_return,TC003_001_Assignment_hop_le
+TC-003-002,Create Assignment with blank name,/course/modedit.php?add=assign&course=2&section=0&return=0,{EMPTY},,,,,save_return,You must supply a value here.
+TC-003-006,Create Assignment with invalid due date,/course/modedit.php?add=assign&course=2&section=0&return=0,TC003_006_Han_nop_khong_hop_le,,10/01/2030 08:00,09/01/2030 23:59,,save_return,Due date cannot be earlier than the allow submissions from date.

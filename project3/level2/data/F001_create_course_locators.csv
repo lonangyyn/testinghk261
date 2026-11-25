@@ -1,0 +1,10 @@
+name,by,value,type
+full_name,id,id_fullname,text
+short_name,id,id_shortname,text
+id_number,id,id_idnumber,text
+visibility,id,id_visible,select
+start_date,id,startdate,date
+end_date,id,enddate,date
+save_display,id,id_saveanddisplay,button
+save_return,id,id_saveandreturn,button
+cancel,id,id_cancel,button

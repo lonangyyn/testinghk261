@@ -1,0 +1,3 @@
+tc_id,tc_name,url,forum_name,forum_type,due_date,cut_off_date,click,expected_result
+TC-005-001,Create standard forum with defaults,/course/modedit.php?add=forum&course=3&section=0&return=0,FORUM_TC-005-001,Standard forum for general use,,,save_return,FORUM_TC-005-001
+TC-005-003,Name empty,/course/modedit.php?add=forum&course=3&section=0&return=0,{EMPTY},,,,save_return,You must supply a value here.

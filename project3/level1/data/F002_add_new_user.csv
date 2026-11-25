@@ -1,0 +1,5 @@
+tc_id,tc_name,username,new_password,first_name,last_name,email,button,expected_result
+TC-002-001,Username rong,,Test@12345,Huyen,TC001,tc001_{RAND}@example.com,create,Missing username
+TC-002-003,Username dai 2 ky tu,u{RAND},Test@12345,Huyen,TC003,tc003_{RAND}@example.com,create,Browse list of users
+TC-002-046,Username viet hoa,Ecpuser039,Test@12345,Huyen,TC046,tc046_{RAND}@example.com,create,Only lowercase letters allowed
+TC-002-049,Email sai dinh dang,ecpuser{RAND},Test@12345,Huyen,TC049,bad-email,create,Invalid email address

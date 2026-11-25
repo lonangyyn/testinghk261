@@ -1,0 +1,3 @@
+tc_id,tc_name,url,quiz_name,description,display_description,open_quiz,close_quiz,click,expected_result
+TC-004-001,Quiz hop le 1,/course/modedit.php?add=quiz&course=2&section=0&return=0,Testcase 01,Testing,yes,,,save_display,Testcase 01
+TC-004-003,Trong truong Name,/course/modedit.php?add=quiz&course=2&section=0&return=0,{EMPTY},Testing,yes,,,save_display,You must supply a value here.

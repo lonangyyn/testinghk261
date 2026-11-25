@@ -1,0 +1,9 @@
+name,by,value,type
+assignment_name,id,id_name,text
+description,id,id_introeditor,editor
+allow_submissions_from,id,allowsubmissionsfromdate,date
+due_date,id,duedate,date
+cut_off_date,id,cutoffdate,date
+save_return,id,id_submitbutton2,button
+save_display,id,id_submitbutton,button
+cancel,id,id_cancel,button

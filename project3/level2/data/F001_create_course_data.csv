@@ -1,0 +1,6 @@
+tc_id,tc_name,url,full_name,short_name,id_number,visibility,start_date,end_date,click,expected_result
+TC-001-001,ECP - Tao khoa hoc hop le,/course/edit.php?category=1,cc_course_001,cc_001_{RAND},,,,,save_display,cc_course_001
+TC-001-002,ECP - De trong Full name,/course/edit.php?category=1,{EMPTY},cc_002_{RAND},,,,,save_display,Missing full name
+TC-001-004,ECP - De trong Short name,/course/edit.php?category=1,cc_course_004,{EMPTY},,,,,save_display,Missing short name
+TC-001-009,ECP - Course visibility = Hide,/course/edit.php?category=1,cc_course_009,cc_009_{RAND},,Hide,,,save_display,cc_course_009
+TC-001-012,ECP - Ngay ket thuc truoc ngay bat dau,/course/edit.php?category=1,cc_course_012,cc_012_{RAND},,,10/01/2030 00:00,09/01/2030 00:00,save_display,The course end date must be after the start date

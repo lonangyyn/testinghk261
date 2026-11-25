@@ -1,0 +1,6 @@
+tc_id,tc_name,forum_name,forum_type,button,expected_result
+TC-005-001,Create standard forum with defaults,FORUM_TC-005-001,Standard forum for general use,save_return,FORUM_TC-005-001
+TC-005-003,Name empty,,,save_return,You must supply a value here.
+TC-005-004,Name length 1,F,,save_display,F
+TC-005-007,Whitespace-only name,{ *3},,save_return,You must supply a value here.
+TC-005-008,Unicode name,Diễn đàn kiểm thử 005,,save_return,Diễn đàn kiểm thử 005

@@ -1,0 +1,6 @@
+tc_id,tc_name,full_name,short_name,id_number,start_date,end_date,button,expected_result
+TC-001-001,ECP - Tao khoa hoc voi du lieu hop le,cc_course_001,cc_001_{RAND},,,,save_display,cc_course_001
+TC-001-002,ECP - De trong Full name,,cc_002_{RAND},,,,save_display,Missing full name
+TC-001-004,ECP - De trong Short name,cc_course_004,,,,,save_display,Missing short name
+TC-001-005,ECP - Short name trung voi khoa da co,cc_course_005,cc_dup,,,,save_display,Short name is already used for another course
+TC-001-016,BVA - Full name dai 1 ky tu,a,cc_016_{RAND},,,,save_display,cc_016_

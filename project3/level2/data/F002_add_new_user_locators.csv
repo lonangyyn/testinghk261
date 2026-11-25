@@ -1,0 +1,10 @@
+name,by,value,type
+username,id,id_username,text
+new_password,id,id_newpassword,password
+first_name,id,id_firstname,text
+last_name,id,id_lastname,text
+email,id,id_email,text
+create_password,id,id_createpassword,checkbox
+suspended,id,id_suspended,checkbox
+create,id,id_submitbutton,button
+cancel,id,id_cancel,button

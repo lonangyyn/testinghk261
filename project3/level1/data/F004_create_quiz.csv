@@ -1,0 +1,5 @@
+tc_id,tc_name,quiz_name,description,display_description,button,expected_result
+TC-004-001,Quiz hop le 1 (Save and display),Testcase 01,Testing,yes,save_display,Testcase 01
+TC-004-002,Quiz hop le 2 (Save and return),Testcase 02,Testing,yes,save_return,Testcase 02
+TC-004-003,Trong truong Name,,Testing,yes,save_display,You must supply a value here.
+TC-004-004,Name chi chua khoang trang,{ *3},Testing,yes,save_display,You must supply a value here.

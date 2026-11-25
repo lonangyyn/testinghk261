@@ -1,0 +1,4 @@
+tc_id,tc_name,url,username,new_password,first_name,last_name,email,create_password,suspended,click,expected_result
+TC-002-001,Username rong,/user/editadvanced.php?id=-1,{EMPTY},Test@12345,Huyen,TC001,tc001_{RAND}@example.com,,,create,Missing username
+TC-002-046,Username viet hoa,/user/editadvanced.php?id=-1,Ecpuser039,Test@12345,Huyen,TC046,tc046_{RAND}@example.com,,,create,Only lowercase letters allowed
+TC-002-049,Email sai dinh dang,/user/editadvanced.php?id=-1,ecpuser{RAND},Test@12345,Huyen,TC049,bad-email,,,create,Invalid email address

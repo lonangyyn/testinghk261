@@ -1,0 +1,9 @@
+tc_id,tc_name,assignment_name,description,allow_submissions_from,due_date,cut_off_date,button,expected_result
+TC-003-001,Create valid Assignment,TC003_001_Assignment_hop_le,,,,,save_return,TC003_001_Assignment_hop_le
+TC-003-002,Create Assignment with blank name,,,,,,save_return,You must supply a value here.
+TC-003-003,Create Assignment with whitespace-only name,{ *1},,,,,save_return,You must supply a value here.
+TC-003-005,Create Assignment with valid availability dates,TC003_005_Ngay_hop_le,,01/01/2030 08:00,10/01/2030 23:59,,save_return,TC003_005_Ngay_hop_le
+TC-003-006,Create Assignment with invalid due date,TC003_006_Han_nop_khong_hop_le,,10/01/2030 08:00,09/01/2030 23:59,,save_return,Due date cannot be earlier than the allow submissions from date.
+TC-003-008,Create Assignment with invalid cut-off date,TC003_008_Cutoff_khong_hop_le,,,10/01/2030 23:59,09/01/2030 23:59,save_return,Cut-off date cannot be earlier than the due date.
+TC-003-013,Create Assignment with one-character name,A,,,,,save_display,A
+TC-003-015,Create Assignment with over-maximum-length name,{a*1334},,,,,save_return,Maximum of 1333 characters

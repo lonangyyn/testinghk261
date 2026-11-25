@@ -1,0 +1,9 @@
+name,by,value,type
+quiz_name,id,id_name,text
+description,id,id_introeditor,editor
+display_description,id,id_showdescription,checkbox
+open_quiz,id,timeopen,date
+close_quiz,id,timeclose,date
+save_return,id,id_submitbutton2,button
+save_display,id,id_submitbutton,button
+cancel,id,id_cancel,button
