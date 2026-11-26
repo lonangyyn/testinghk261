@@ -4,6 +4,26 @@ description,id,id_introeditor,editor
 allow_submissions_from,id,allowsubmissionsfromdate,date
 due_date,id,duedate,date
 cut_off_date,id,cutoffdate,date
+grading_due_date,id,gradingduedate,date
+always_show_description,id,id_alwaysshowdescription,checkbox
+file_submission,id,id_assignsubmission_file_enabled,checkbox
+online_text,id,id_assignsubmission_onlinetext_enabled,checkbox
+max_files,id,id_assignsubmission_file_maxfiles,select
+submission_drafts,id,id_submissiondrafts,select
+require_statement,id,id_requiresubmissionstatement,select
+max_attempts,id,id_maxattempts,select
+team_submission,id,id_teamsubmission,select
+notify_graders,id,id_sendnotifications,select
+notify_late,id,id_sendlatenotifications,select
+grade_type,id,id_grade_modgrade_type,select
+max_grade,id,id_grade_modgrade_point,text
+grade_to_pass,id,id_gradepass,text
+grading_method,id,id_advancedgradingmethod_submissions,select
+anonymous,id,id_blindmarking,select
+hide_grader,id,id_hidegrader,select
+marking_workflow,id,id_markingworkflow,select
+expand_all,css,a.collapseexpand,button
+error_message,css,".invalid-feedback, [id^='id_error_']",text
 save_return,id,id_submitbutton2,button
 save_display,id,id_submitbutton,button
 cancel,id,id_cancel,button
