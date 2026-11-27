@@ -1,0 +1,24 @@
+tc_id,nfr,tc_name,actor,action,field,payload,expect_created,expected_result
+NF-002-01a,password,O New password bi che khi nhap (type=password + autocomplete=new-password),admin,mask,id_newpassword,Nf@Secret2026,,
+NF-002-01b,password,Form gui bang POST - mat khau khong nam tren URL sau khi submit,admin,post_method,id_newpassword,Nf@Secret2026,yes,
+NF-002-01c,password,Submit loi (username trung) - mat khau khong bi tra ve trong HTML cua trang,admin,no_echo,id_newpassword,Nf@Secret2026,no,This username already exists
+NF-002-02a,xss,Stored XSS - the script trong First name,admin,create,id_firstname,<script>alert('NFXSS1')</script>,yes,alert('NFXSS1')
+NF-002-02b,xss,Stored XSS - img onerror trong Last name,admin,create,id_lastname,Sec<img src=x onerror=alert('NFXSS2')>,yes,Sec
+NF-002-02c,xss,Stored XSS - thoat khoi thuoc tinh value trong Institution,admin,create,id_institution,"""><svg onload=alert('NFXSS3')>",yes,
+NF-002-02d,xss,Stored XSS - chen su kien onfocus trong Department,admin,create,id_department,""" onfocus=""alert('NFXSS4')"" autofocus=""",yes,
+NF-002-02e,xss,Stored XSS - script/img trong Description (gui thang len server; Profile an Description vi user chua ghi danh khoa hoc),admin,create,id_description_editor,<p>NFBio</p><script>alert('NFXSS5')</script><img src=x onerror=alert('NFXSS6')>,yes,
+NF-002-03a,access,Chua dang nhap mo thang URL Add a new user -> ve trang login,anonymous,open_url,,/user/editadvanced.php?id=-1,,Log in to
+NF-002-03b,access,Chua dang nhap mo thang Browse list of users -> ve trang login,anonymous,open_url,,/admin/user.php,,Log in to
+NF-002-03c,access,User thuong mo thang URL Add a new user -> bi tu choi,noperm,open_url,,/user/editadvanced.php?id=-1,,you do not currently have permissions to do that
+NF-002-03d,access,User thuong mo thang Browse list of users -> bi tu choi,noperm,open_url,,/admin/user.php,,Access denied
+NF-002-03e,access,Admin da logout mo lai form (nut Back) -> ve trang login,logged_out,open_url,,/user/editadvanced.php?id=-1,no,Log in to
+NF-002-04a,csrf,Submit form voi sesskey bi sua,admin,sesskey_tamper,,nfbadkey123,no,Your session has most likely timed out
+NF-002-04b,csrf,Submit form da xoa sesskey,admin,sesskey_remove,,,no,A required parameter (sesskey) was missing
+NF-002-04c,csrf,Submit form voi sesskey cua phien dang nhap truoc,admin,sesskey_old,,,no,Your session has most likely timed out
+NF-002-04d,csrf,Trang web la (file://) tu dong POST form tao user khi admin dang dang nhap,admin,cross_site,,,no,
+NF-002-05a,sqli,SQL injection trong Username (' OR '1'='1),admin,create,id_username,admin' or '1'='1,no,The username can only contain alphanumeric lowercase characters
+NF-002-05b,sqli,SQL injection trong Username (comment --),admin,create,id_username,admin'--,no,The username can only contain alphanumeric lowercase characters
+NF-002-05c,sqli,SQL injection trong First name (DROP TABLE) - luu nguyen van,admin,create,id_firstname,Robert'); DROP TABLE mdl_user;--,yes,Robert'); DROP TABLE mdl_user;--
+NF-002-05d,sqli,SQL injection trong Last name (' OR '1'='1) - luu nguyen van,admin,create,id_lastname,' OR '1'='1,yes,' OR '1'='1
+NF-002-05e,sqli,SQL injection trong ID number (UNION SELECT) - luu nguyen van,admin,create,id_idnumber,1 UNION SELECT username password FROM mdl_user--,yes,
+NF-002-05f,sqli,SQL injection trong City/town (UPDATE) - luu nguyen van; admin khong bi anh huong,admin,create,id_city,x'; UPDATE mdl_user SET suspended=1;--,yes,
