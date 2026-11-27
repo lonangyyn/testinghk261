@@ -1,9 +1,45 @@
-name,by,value,type
+﻿name,by,value,type
 quiz_name,id,id_name,text
 description,id,id_introeditor,editor
 display_description,id,id_showdescription,checkbox
-open_quiz,id,timeopen,date
-close_quiz,id,timeclose,date
-save_return,id,id_submitbutton2,button
+login_username,id,username,text
+login_password,id,password,password
+login_button,id,loginbtn,button
+login_errors,css,"#loginerrormessage, .loginerrors, .alert-danger, .errorbox, [data-rel='fatalerror']",text
+main_region,css,"#region-main, main, .login-container",text
+logout,css,"a[href*=""/login/logout.php""]",link
+course_section,xpath,"//*[@data-for='section' or (starts-with(@id,'section-') and number(substring-after(@id,'section-')) >= 0)][@aria-label='Quiz Test' or @data-sectionname='Quiz Test' or .//button[@data-action='open-addingcontent' and @aria-label=""Insert content in section 'Quiz Test'""] or .//*[self::h2 or self::h3 or self::h4][normalize-space(.)='Quiz Test' or .//*[normalize-space(text())='Quiz Test']]]",text
+course_marker,css,body.course-{course_id},text
+course_quiz_links,xpath,"//*[@data-for='section' or (starts-with(@id,'section-') and number(substring-after(@id,'section-')) >= 0)][@aria-label='Quiz Test' or @data-sectionname='Quiz Test' or .//button[@data-action='open-addingcontent' and @aria-label=""Insert content in section 'Quiz Test'""] or .//*[self::h2 or self::h3 or self::h4][normalize-space(.)='Quiz Test' or .//*[normalize-space(text())='Quiz Test']]]//a[contains(@href,'/mod/quiz/view.php')]",text
+activity_name,css,.instancename,text
+hidden_activity_type,css,".accesshide,.visually-hidden,.sr-only,[aria-hidden=""true""]",text
+quiz_heading,css,"#page-header h1, #region-main h1, main h1",text
+settings,css,"a[href*=""update=""]",link
+course_module,css,"input[name=""coursemodule""]",text
+timing_toggle,css,"#id_timing [data-bs-toggle='collapse'], #id_timing [data-toggle='collapse'], [aria-controls='id_timingcontainer'], #id_timing legend a, #id_timing .ftoggler a",button
+expiry,id,id_overduehandling,select
 save_display,id,id_submitbutton,button
+save_return,id,id_submitbutton2,button
 cancel,id,id_cancel,button
+open_enabled,id,id_timeopen_enabled,checkbox
+open_year,id,id_timeopen_year,select
+open_month,id,id_timeopen_month,select
+open_day,id,id_timeopen_day,select
+open_hour,id,id_timeopen_hour,select
+open_minute,id,id_timeopen_minute,select
+close_enabled,id,id_timeclose_enabled,checkbox
+close_year,id,id_timeclose_year,select
+close_month,id,id_timeclose_month,select
+close_day,id,id_timeclose_day,select
+close_hour,id,id_timeclose_hour,select
+close_minute,id,id_timeclose_minute,select
+limit_enabled,id,id_timelimit_enabled,checkbox
+limit_number,id,id_timelimit_number,text
+limit_unit,id,id_timelimit_timeunit,select
+grace_enabled,id,id_graceperiod_enabled,checkbox
+grace_number,id,id_graceperiod_number,text
+grace_unit,id,id_graceperiod_timeunit,select
+error_name,css,"#id_error_name, #id_error_name_number, #fitem_id_name .invalid-feedback, #fgroup_id_name .invalid-feedback, #fitem_id_name .form-control-feedback, #fgroup_id_name .form-control-feedback",text
+error_timeclose,css,"#id_error_timeclose, #id_error_timeclose_number, #fitem_id_timeclose .invalid-feedback, #fgroup_id_timeclose .invalid-feedback, #fitem_id_timeclose .form-control-feedback, #fgroup_id_timeclose .form-control-feedback",text
+error_timelimit,css,"#id_error_timelimit, #id_error_timelimit_number, #fitem_id_timelimit .invalid-feedback, #fgroup_id_timelimit .invalid-feedback, #fitem_id_timelimit .form-control-feedback, #fgroup_id_timelimit .form-control-feedback",text
+error_graceperiod,css,"#id_error_graceperiod, #id_error_graceperiod_number, #fitem_id_graceperiod .invalid-feedback, #fgroup_id_graceperiod .invalid-feedback, #fitem_id_graceperiod .form-control-feedback, #fgroup_id_graceperiod .form-control-feedback",text
