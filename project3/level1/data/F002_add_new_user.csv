@@ -1,5 +1,110 @@
-tc_id,tc_name,username,new_password,first_name,last_name,email,button,expected_result
-TC-002-001,Username rong,,Test@12345,Huyen,TC001,tc001_{RAND}@example.com,create,Missing username
-TC-002-003,Username dai 2 ky tu,u{RAND},Test@12345,Huyen,TC003,tc003_{RAND}@example.com,create,Browse list of users
-TC-002-046,Username viet hoa,Ecpuser039,Test@12345,Huyen,TC046,tc046_{RAND}@example.com,create,Only lowercase letters allowed
-TC-002-049,Email sai dinh dang,ecpuser{RAND},Test@12345,Huyen,TC049,bad-email,create,Invalid email address
+tc_id,tc_name,login_as,username,new_password,first_name,last_name,email,suspended,create_password,firstname_phonetic,lastname_phonetic,middle_name,alternate_name,id_number,institution,department,address,moodlenet_profile,phone1,phone2,picture,button,expect_created,account_status,error_field,check_field,accepted_length,accepted_files,expected_result
+TC-002-001,Username rong (BVA min-),,,Test@12345,Huyen,TC001,tc002_001_{RAND}@example.com,,,,,,,,,,,,,,,create,no,,username,,,,Required
+TC-002-002,Username dai 1 ky tu (BVA min),,k,Test@12345,Huyen,TC002,tc002_002_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-003,Username dai 2 ky tu (BVA min+),,kz,Test@12345,Huyen,TC003,tc002_003_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-004,Username dai 99 ky tu (BVA max-),,u{RAND}{a*93},Test@12345,Huyen,TC004,tc002_004_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-005,Username dai 100 ky tu (BVA max),,u{RAND}{a*94},Test@12345,Huyen,TC005,tc002_005_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-006,Username dai 101 ky tu (BVA max+),,u{RAND}{a*95},Test@12345,Huyen,TC006,tc002_006_{RAND}@example.com,,,,,,,,,,,,,,,create,no,,username,,,,Maximum of 100 characters
+TC-002-007,New password de trong (BVA min-),,tc002_007_{RAND},,Huyen,TC007,tc002_007_{RAND}@example.com,,,,,,,,,,,,,,,create,no,,newpassword,,,,Required
+TC-002-008,New password dai 1 ky tu (BVA min),,tc002_008_{RAND},a,Huyen,TC008,tc002_008_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-009,New password dai 2 ky tu (BVA min+),,tc002_009_{RAND},ab,Huyen,TC009,tc002_009_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-010,New password dai 127 ky tu (BVA max-),,tc002_010_{RAND},{a*127},Huyen,TC010,tc002_010_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-011,New password dai 128 ky tu (BVA max),,tc002_011_{RAND},{a*128},Huyen,TC011,tc002_011_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-012,New password dai 129 ky tu (BVA max+),,tc002_012_{RAND},{a*129},Huyen,TC012,tc002_012_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,new_password,128,,Browse list of users|{email}
+TC-002-013,First name rong (BVA min-),,tc002_013_{RAND},Test@12345,,TC013,tc002_013_{RAND}@example.com,,,,,,,,,,,,,,,create,no,,firstname,,,,Missing given name
+TC-002-014,First name dai 1 ky tu (BVA min),,tc002_014_{RAND},Test@12345,A,TC014,tc002_014_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-015,First name dai 2 ky tu (BVA min+),,tc002_015_{RAND},Test@12345,Aa,TC015,tc002_015_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-016,First name dai 99 ky tu (BVA max-),,tc002_016_{RAND},Test@12345,{a*99},TC016,tc002_016_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-017,First name dai 100 ky tu (BVA max),,tc002_017_{RAND},Test@12345,{a*100},TC017,tc002_017_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-018,First name dai 101 ky tu (BVA max+),,tc002_018_{RAND},Test@12345,{a*101},TC018,tc002_018_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,first_name,100,,Browse list of users|{email}
+TC-002-019,Last name rong (BVA min-),,tc002_019_{RAND},Test@12345,Huyen,,tc002_019_{RAND}@example.com,,,,,,,,,,,,,,,create,no,,lastname,,,,Missing last name
+TC-002-020,Last name dai 1 ky tu (BVA min),,tc002_020_{RAND},Test@12345,Huyen,B,tc002_020_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-021,Last name dai 2 ky tu (BVA min+),,tc002_021_{RAND},Test@12345,Huyen,Bb,tc002_021_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-022,Last name dai 99 ky tu (BVA max-),,tc002_022_{RAND},Test@12345,Huyen,{b*99},tc002_022_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-023,Last name dai 100 ky tu (BVA max),,tc002_023_{RAND},Test@12345,Huyen,{b*100},tc002_023_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-024,Last name dai 101 ky tu (BVA max+),,tc002_024_{RAND},Test@12345,Huyen,{b*101},tc002_024_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,last_name,100,,Browse list of users|{email}
+TC-002-025a,First name - phonetic de trong (BVA min-),,tc002_025a_{RAND},Test@12345,Huyen,TC025a,a@b.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-025b,Last name - phonetic de trong (BVA min-),,tc002_025b_{RAND},Test@12345,Huyen,TC025b,a@b.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-025c,Middle name de trong (BVA min-),,tc002_025c_{RAND},Test@12345,Huyen,TC025c,a@b.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-025d,Alternate name de trong (BVA min-),,tc002_025d_{RAND},Test@12345,Huyen,TC025d,a@b.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-026a,First name - phonetic 1 ky tu (BVA min),,tc002_026a_{RAND},Test@12345,Huyen,TC026a,tc002_026a_{RAND}@example.com,,,N,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-026b,Last name - phonetic 1 ky tu (BVA min),,tc002_026b_{RAND},Test@12345,Huyen,TC026b,tc002_026b_{RAND}@example.com,,,,N,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-026c,Middle name 1 ky tu (BVA min),,tc002_026c_{RAND},Test@12345,Huyen,TC026c,tc002_026c_{RAND}@example.com,,,,,N,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-026d,Alternate name 1 ky tu (BVA min),,tc002_026d_{RAND},Test@12345,Huyen,TC026d,tc002_026d_{RAND}@example.com,,,,,,N,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-027a,First name - phonetic 2 ky tu (BVA min+),,tc002_027a_{RAND},Test@12345,Huyen,TC027a,tc002_027a_{RAND}@example.com,,,Ng,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-027b,Last name - phonetic 2 ky tu (BVA min+),,tc002_027b_{RAND},Test@12345,Huyen,TC027b,tc002_027b_{RAND}@example.com,,,,Ng,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-027c,Middle name 2 ky tu (BVA min+),,tc002_027c_{RAND},Test@12345,Huyen,TC027c,tc002_027c_{RAND}@example.com,,,,,Ng,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-027d,Alternate name 2 ky tu (BVA min+),,tc002_027d_{RAND},Test@12345,Huyen,TC027d,tc002_027d_{RAND}@example.com,,,,,,Ng,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-028a,First name - phonetic 99 ky tu (BVA max-),,tc002_028a_{RAND},Test@12345,Huyen,TC028a,tc002_028a_{RAND}@example.com,,,{n*99},,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-028b,Last name - phonetic 99 ky tu (BVA max-),,tc002_028b_{RAND},Test@12345,Huyen,TC028b,tc002_028b_{RAND}@example.com,,,,{n*99},,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-028c,Middle name 99 ky tu (BVA max-),,tc002_028c_{RAND},Test@12345,Huyen,TC028c,tc002_028c_{RAND}@example.com,,,,,{n*99},,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-028d,Alternate name 99 ky tu (BVA max-),,tc002_028d_{RAND},Test@12345,Huyen,TC028d,tc002_028d_{RAND}@example.com,,,,,,{n*99},,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-028e,Email 99 ky tu (BVA max-),,tc002_028e_{RAND},Test@12345,Huyen,TC028e,e{RAND}@{b*40}.{c*47}.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-029a,First name - phonetic 100 ky tu (BVA max),,tc002_029a_{RAND},Test@12345,Huyen,TC029a,tc002_029a_{RAND}@example.com,,,{n*100},,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-029b,Last name - phonetic 100 ky tu (BVA max),,tc002_029b_{RAND},Test@12345,Huyen,TC029b,tc002_029b_{RAND}@example.com,,,,{n*100},,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-029c,Middle name 100 ky tu (BVA max),,tc002_029c_{RAND},Test@12345,Huyen,TC029c,tc002_029c_{RAND}@example.com,,,,,{n*100},,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-029d,Alternate name 100 ky tu (BVA max),,tc002_029d_{RAND},Test@12345,Huyen,TC029d,tc002_029d_{RAND}@example.com,,,,,,{n*100},,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-029e,Email 100 ky tu (BVA max),,tc002_029e_{RAND},Test@12345,Huyen,TC029e,e{RAND}@{b*40}.{c*48}.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-030a,First name - phonetic 101 ky tu (BVA max+),,tc002_030a_{RAND},Test@12345,Huyen,TC030a,tc002_030a_{RAND}@example.com,,,{n*101},,,,,,,,,,,,create,yes,active,,firstname_phonetic,100,,Browse list of users|{email}
+TC-002-030b,Last name - phonetic 101 ky tu (BVA max+),,tc002_030b_{RAND},Test@12345,Huyen,TC030b,tc002_030b_{RAND}@example.com,,,,{n*101},,,,,,,,,,,create,yes,active,,lastname_phonetic,100,,Browse list of users|{email}
+TC-002-030c,Middle name 101 ky tu (BVA max+),,tc002_030c_{RAND},Test@12345,Huyen,TC030c,tc002_030c_{RAND}@example.com,,,,,{n*101},,,,,,,,,,create,yes,active,,middle_name,100,,Browse list of users|{email}
+TC-002-030d,Alternate name 101 ky tu (BVA max+),,tc002_030d_{RAND},Test@12345,Huyen,TC030d,tc002_030d_{RAND}@example.com,,,,,,{n*101},,,,,,,,,create,yes,active,,alternate_name,100,,Browse list of users|{email}
+TC-002-030e,Email 101 ky tu (BVA max+),,tc002_030e_{RAND},Test@12345,Huyen,TC030e,e{RAND}@{b*40}.{c*49}.com,,,,,,,,,,,,,,,create,yes,active,,email,100,,Browse list of users|{email}
+TC-002-031a,ID number de trong (BVA min-),,tc002_031a_{RAND},Test@12345,Huyen,TC031a,tc002_031a_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-031b,Institution de trong (BVA min-),,tc002_031b_{RAND},Test@12345,Huyen,TC031b,tc002_031b_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-031c,Department de trong (BVA min-),,tc002_031c_{RAND},Test@12345,Huyen,TC031c,tc002_031c_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-031d,Address de trong (BVA min-),,tc002_031d_{RAND},Test@12345,Huyen,TC031d,tc002_031d_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-031e,MoodleNet profile de trong (BVA min-),,tc002_031e_{RAND},Test@12345,Huyen,TC031e,tc002_031e_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-032a,ID number 1 ky tu (BVA min),,tc002_032a_{RAND},Test@12345,Huyen,TC032a,tc002_032a_{RAND}@example.com,,,,,,,x,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-032b,Institution 1 ky tu (BVA min),,tc002_032b_{RAND},Test@12345,Huyen,TC032b,tc002_032b_{RAND}@example.com,,,,,,,,x,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-032c,Department 1 ky tu (BVA min),,tc002_032c_{RAND},Test@12345,Huyen,TC032c,tc002_032c_{RAND}@example.com,,,,,,,,,x,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-032d,Address 1 ky tu (BVA min),,tc002_032d_{RAND},Test@12345,Huyen,TC032d,tc002_032d_{RAND}@example.com,,,,,,,,,,x,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-032e,MoodleNet profile 1 ky tu (BVA min),,tc002_032e_{RAND},Test@12345,Huyen,TC032e,tc002_032e_{RAND}@example.com,,,,,,,,,,,x,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-033a,ID number 2 ky tu (BVA min+),,tc002_033a_{RAND},Test@12345,Huyen,TC033a,tc002_033a_{RAND}@example.com,,,,,,,xy,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-033b,Institution 2 ky tu (BVA min+),,tc002_033b_{RAND},Test@12345,Huyen,TC033b,tc002_033b_{RAND}@example.com,,,,,,,,xy,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-033c,Department 2 ky tu (BVA min+),,tc002_033c_{RAND},Test@12345,Huyen,TC033c,tc002_033c_{RAND}@example.com,,,,,,,,,xy,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-033d,Address 2 ky tu (BVA min+),,tc002_033d_{RAND},Test@12345,Huyen,TC033d,tc002_033d_{RAND}@example.com,,,,,,,,,,xy,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-033e,MoodleNet profile 2 ky tu (BVA min+),,tc002_033e_{RAND},Test@12345,Huyen,TC033e,tc002_033e_{RAND}@example.com,,,,,,,,,,,xy,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-034a,ID number 254 ky tu (BVA max-),,tc002_034a_{RAND},Test@12345,Huyen,TC034a,tc002_034a_{RAND}@example.com,,,,,,,{x*254},,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-034b,Institution 254 ky tu (BVA max-),,tc002_034b_{RAND},Test@12345,Huyen,TC034b,tc002_034b_{RAND}@example.com,,,,,,,,{x*254},,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-034c,Department 254 ky tu (BVA max-),,tc002_034c_{RAND},Test@12345,Huyen,TC034c,tc002_034c_{RAND}@example.com,,,,,,,,,{x*254},,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-034d,Address 254 ky tu (BVA max-),,tc002_034d_{RAND},Test@12345,Huyen,TC034d,tc002_034d_{RAND}@example.com,,,,,,,,,,{x*254},,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-034e,MoodleNet profile 254 ky tu (BVA max-),,tc002_034e_{RAND},Test@12345,Huyen,TC034e,tc002_034e_{RAND}@example.com,,,,,,,,,,,{x*254},,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-035a,ID number 255 ky tu (BVA max),,tc002_035a_{RAND},Test@12345,Huyen,TC035a,tc002_035a_{RAND}@example.com,,,,,,,{x*255},,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-035b,Institution 255 ky tu (BVA max),,tc002_035b_{RAND},Test@12345,Huyen,TC035b,tc002_035b_{RAND}@example.com,,,,,,,,{x*255},,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-035c,Department 255 ky tu (BVA max),,tc002_035c_{RAND},Test@12345,Huyen,TC035c,tc002_035c_{RAND}@example.com,,,,,,,,,{x*255},,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-035d,Address 255 ky tu (BVA max),,tc002_035d_{RAND},Test@12345,Huyen,TC035d,tc002_035d_{RAND}@example.com,,,,,,,,,,{x*255},,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-035e,MoodleNet profile 255 ky tu (BVA max),,tc002_035e_{RAND},Test@12345,Huyen,TC035e,tc002_035e_{RAND}@example.com,,,,,,,,,,,{x*255},,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-036a,ID number 256 ky tu (BVA max+),,tc002_036a_{RAND},Test@12345,Huyen,TC036a,tc002_036a_{RAND}@example.com,,,,,,,{x*256},,,,,,,,create,yes,active,,id_number,255,,Browse list of users|{email}
+TC-002-036b,Institution 256 ky tu (BVA max+),,tc002_036b_{RAND},Test@12345,Huyen,TC036b,tc002_036b_{RAND}@example.com,,,,,,,,{x*256},,,,,,,create,yes,active,,institution,255,,Browse list of users|{email}
+TC-002-036c,Department 256 ky tu (BVA max+),,tc002_036c_{RAND},Test@12345,Huyen,TC036c,tc002_036c_{RAND}@example.com,,,,,,,,,{x*256},,,,,,create,yes,active,,department,255,,Browse list of users|{email}
+TC-002-036d,Address 256 ky tu (BVA max+),,tc002_036d_{RAND},Test@12345,Huyen,TC036d,tc002_036d_{RAND}@example.com,,,,,,,,,,{x*256},,,,,create,yes,active,,address,255,,Browse list of users|{email}
+TC-002-036e,MoodleNet profile 256 ky tu (BVA max+),,tc002_036e_{RAND},Test@12345,Huyen,TC036e,tc002_036e_{RAND}@example.com,,,,,,,,,,,{x*256},,,,create,yes,active,,moodlenet_profile,255,,Browse list of users|{email}
+TC-002-037a,Phone 1 de trong (BVA min-),,tc002_037a_{RAND},Test@12345,Huyen,TC037a,tc002_037a_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-037b,Phone 2 de trong (BVA min-),,tc002_037b_{RAND},Test@12345,Huyen,TC037b,tc002_037b_{RAND}@example.com,,,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-038a,Phone 1 1 so (BVA min),,tc002_038a_{RAND},Test@12345,Huyen,TC038a,tc002_038a_{RAND}@example.com,,,,,,,,,,,,1,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-038b,Phone 2 1 so (BVA min),,tc002_038b_{RAND},Test@12345,Huyen,TC038b,tc002_038b_{RAND}@example.com,,,,,,,,,,,,,1,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-039a,Phone 1 2 so (BVA min+),,tc002_039a_{RAND},Test@12345,Huyen,TC039a,tc002_039a_{RAND}@example.com,,,,,,,,,,,,12,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-039b,Phone 2 2 so (BVA min+),,tc002_039b_{RAND},Test@12345,Huyen,TC039b,tc002_039b_{RAND}@example.com,,,,,,,,,,,,,12,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-040a,Phone 1 19 so (BVA max-),,tc002_040a_{RAND},Test@12345,Huyen,TC040a,tc002_040a_{RAND}@example.com,,,,,,,,,,,,{1*19},,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-040b,Phone 2 19 so (BVA max-),,tc002_040b_{RAND},Test@12345,Huyen,TC040b,tc002_040b_{RAND}@example.com,,,,,,,,,,,,,{1*19},,create,yes,active,,,,,Browse list of users|{email}
+TC-002-041a,Phone 1 20 so (BVA max),,tc002_041a_{RAND},Test@12345,Huyen,TC041a,tc002_041a_{RAND}@example.com,,,,,,,,,,,,{1*20},,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-041b,Phone 2 20 so (BVA max),,tc002_041b_{RAND},Test@12345,Huyen,TC041b,tc002_041b_{RAND}@example.com,,,,,,,,,,,,,{1*20},,create,yes,active,,,,,Browse list of users|{email}
+TC-002-042a,Phone 1 21 so (BVA max+),,tc002_042a_{RAND},Test@12345,Huyen,TC042a,tc002_042a_{RAND}@example.com,,,,,,,,,,,,{1*21},,,create,yes,active,,phone1,20,,Browse list of users|{email}
+TC-002-042b,Phone 2 21 so (BVA max+),,tc002_042b_{RAND},Test@12345,Huyen,TC042b,tc002_042b_{RAND}@example.com,,,,,,,,,,,,,{1*21},,create,yes,active,,phone2,20,,Browse list of users|{email}
+TC-002-043,Upload 1 anh (BVA max),,tc002_043_{RAND},Test@12345,Huyen,TC043,tc002_043_{RAND}@example.com,,,,,,,,,,,,,,valid_avatar.png,create,yes,active,,,,,Browse list of users|{email}
+TC-002-044,Upload 2 anh (BVA max+),,tc002_044_{RAND},Test@12345,Huyen,TC044,tc002_044_{RAND}@example.com,,,,,,,,,,,,,,valid_avatar.png;valid_avatar_2.png,none,,,,,,1,maximum number of files: 1|valid_avatar.png
+TC-002-045,Tao user thanh cong voi du lieu hop le (UC main; DT R1),,tc002_045_{RAND},Test@12345,Huyen,TC045,tc002_045_{RAND}@example.com,no,no,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-046,Username viet hoa,,Ecpuser039,Test@12345,Huyen,TC046,tc002_046_{RAND}@example.com,,,,,,,,,,,,,,,create,no,,username,,,,Only lowercase letters allowed
+TC-002-047,Username chua ky tu khong hop le,,bad@&user040,Test@12345,Huyen,TC047,tc002_047_{RAND}@example.com,,,,,,,,,,,,,,,create,no,,username,,,,The username can only contain alphanumeric lowercase characters
+TC-002-048,Username da ton tai,,dupuser041,Test@12345,Huyen,TC048,tc002_048_{RAND}@example.com,,,,,,,,,,,,,,,create,no,,username,,,,"This username already exists, choose another"
+TC-002-049,Email sai dinh dang,,ecpuser042,Test@12345,Huyen,TC049,bad-email,,,,,,,,,,,,,,,create,no,,email,,,,Invalid email address
+TC-002-050,Email da duoc tai khoan khac su dung,,ecpuser043,Test@12345,Huyen,TC050,dup-email@example.com,,,,,,,,,,,,,,,create,no,,email,,,,This email address is already registered.
+TC-002-051,Create password bat - Suspended tat (DT R3),,tc002_051_{RAND},,Huyen,TC051,tc002_051_{RAND}@example.com,no,yes,,,,,,,,,,,,,create,yes,active,,,,,Browse list of users|{email}
+TC-002-052,Create password bat - Suspended bat (DT R4),,tc002_052_{RAND},,Huyen,TC052,tc002_052_{RAND}@example.com,yes,yes,,,,,,,,,,,,,create,no,,suspended,,,,Error
+TC-002-053,Create password tat - Suspended bat (DT R2),,tc002_053_{RAND},Test@12345,Huyen,TC053,tc002_053_{RAND}@example.com,yes,no,,,,,,,,,,,,,create,yes,suspended,,,,,Browse list of users|{email}
+TC-002-054,Phone chua ky tu khong hop le theo nghiep vu de xuat,,tc002_054_{RAND},Test@12345,Huyen,TC054,tc002_054_{RAND}@example.com,,,,,,,,,,,,abc123,-123,,create,no,,,,,,
+TC-002-055,Email trung khac kieu chu,,ecpuser048,Test@12345,Huyen,TC055,DUPLICATE@example.com,,,,,,,,,,,,,,,create,no,,email,,,,This email address is already registered.
+TC-002-056,Tai tep .txt lam anh dai dien,,tc002_056_{RAND},Test@12345,Huyen,TC056,tc002_056_{RAND}@example.com,,,,,,,,,,,,,,not_image.txt,none,,,,,,,Text file filetype cannot be accepted.
+TC-002-057,Tai anh vuot gioi han dung luong upload (201 MB > 200 MB),,tc002_057_{RAND},Test@12345,Huyen,TC057,tc002_057_{RAND}@example.com,,,,,,,,,,,,,,{BIGFILE:201},none,,,,,,,The file is larger than the maximum size allowed.
+TC-002-058,Nguoi khong co quyen truy cap Add a new user,noperm,,,,,,,,,,,,,,,,,,,,none,,,,,,,you do not currently have permissions to do that

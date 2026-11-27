@@ -4,7 +4,39 @@ new_password,id,id_newpassword,password
 first_name,id,id_firstname,text
 last_name,id,id_lastname,text
 email,id,id_email,text
-create_password,id,id_createpassword,checkbox
+firstname_phonetic,id,id_firstnamephonetic,text
+lastname_phonetic,id,id_lastnamephonetic,text
+middle_name,id,id_middlename,text
+alternate_name,id,id_alternatename,text
+moodlenet_profile,id,id_moodlenetprofile,text
+id_number,id,id_idnumber,text
+institution,id,id_institution,text
+department,id,id_department,text
+address,id,id_address,text
+phone1,id,id_phone1,text
+phone2,id,id_phone2,text
 suspended,id,id_suspended,checkbox
+create_password,id,id_createpassword,checkbox
+picture,css,.filemanager,filepicker
 create,id,id_submitbutton,button
 cancel,id,id_cancel,button
+error_username,id,id_error_username,element
+error_new_password,id,id_error_newpassword,element
+error_first_name,id,id_error_firstname,element
+error_last_name,id,id_error_lastname,element
+error_email,id,id_error_email,element
+error_suspended,id,id_error_suspended,element
+expand_all,css,a.collapseexpand,element
+password_unmask,css,"[data-passwordunmask=""edit""]",element
+picture_add_button,css,".fp-btn-add a, .fp-btn-add",element
+picture_upload_repo,xpath,//span[@class='fp-repo-name' and text()='Upload a file']/..,element
+picture_file_input,css,input[type=file][name=repo_upload_file],element
+picture_upload_button,css,button.fp-upload-btn,element
+picture_files,css,.filemanager .fp-filename,element
+picture_error_dialog,css,.moodle-dialogue,element
+user_row,xpath,"//table//tr[.//*[contains(text(), '{email}')]]",element
+user_profile_link,css,"a[href*='profile.php?id='], a[href*='user/view.php?id=']",element
+page_body,css,body,element
+login_username,id,username,text
+login_password,id,password,password
+login_button,id,loginbtn,button

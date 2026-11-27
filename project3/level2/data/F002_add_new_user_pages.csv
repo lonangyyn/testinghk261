@@ -1,0 +1,7 @@
+name,url,title
+base_url,http://127.0.0.1:9501,
+login,/login/index.php,
+logout,/login/logout.php?sesskey={sesskey},
+user_list,/admin/user.php,Browse list of users
+delete_user,/admin/user.php?delete={id}&confirm={confirm}&sesskey={sesskey},
+error_page,,Error

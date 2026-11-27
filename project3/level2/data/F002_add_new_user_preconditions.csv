@@ -1,0 +1,4 @@
+tc_id,url,username,new_password,first_name,last_name,email,click
+PRE-1 (TC-002-048 / TC-002-050),/user/editadvanced.php?id=-1,dupuser041,Test@12345,F002,Precondition,dup-email@example.com,create
+PRE-2 (TC-002-055),/user/editadvanced.php?id=-1,dupcase048,Test@12345,F002,Precondition,duplicate@example.com,create
+PRE-3 (TC-002-058 - user khong co quyen tao user),/user/editadvanced.php?id=-1,f002_noperm,Test@12345,F002,Precondition,f002_noperm@example.com,create

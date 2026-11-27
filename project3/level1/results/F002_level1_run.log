@@ -1,0 +1,143 @@
+test_add_new_user (__main__.TestAddNewUser.test_add_new_user) ... Running TC-002-001 - Username rong (BVA min-)
+Running TC-002-002 - Username dai 1 ky tu (BVA min)
+Running TC-002-003 - Username dai 2 ky tu (BVA min+)
+Running TC-002-004 - Username dai 99 ky tu (BVA max-)
+Running TC-002-005 - Username dai 100 ky tu (BVA max)
+Running TC-002-006 - Username dai 101 ky tu (BVA max+)
+
+  test_add_new_user (__main__.TestAddNewUser.test_add_new_user) (tc_id='TC-002-006') ... FAIL
+Running TC-002-007 - New password de trong (BVA min-)
+Running TC-002-008 - New password dai 1 ky tu (BVA min)
+Running TC-002-009 - New password dai 2 ky tu (BVA min+)
+Running TC-002-010 - New password dai 127 ky tu (BVA max-)
+Running TC-002-011 - New password dai 128 ky tu (BVA max)
+Running TC-002-012 - New password dai 129 ky tu (BVA max+)
+Running TC-002-013 - First name rong (BVA min-)
+Running TC-002-014 - First name dai 1 ky tu (BVA min)
+Running TC-002-015 - First name dai 2 ky tu (BVA min+)
+Running TC-002-016 - First name dai 99 ky tu (BVA max-)
+Running TC-002-017 - First name dai 100 ky tu (BVA max)
+Running TC-002-018 - First name dai 101 ky tu (BVA max+)
+Running TC-002-019 - Last name rong (BVA min-)
+Running TC-002-020 - Last name dai 1 ky tu (BVA min)
+Running TC-002-021 - Last name dai 2 ky tu (BVA min+)
+Running TC-002-022 - Last name dai 99 ky tu (BVA max-)
+Running TC-002-023 - Last name dai 100 ky tu (BVA max)
+Running TC-002-024 - Last name dai 101 ky tu (BVA max+)
+Running TC-002-025a - First name - phonetic de trong (BVA min-)
+Running TC-002-025b - Last name - phonetic de trong (BVA min-)
+Running TC-002-025c - Middle name de trong (BVA min-)
+Running TC-002-025d - Alternate name de trong (BVA min-)
+Running TC-002-026a - First name - phonetic 1 ky tu (BVA min)
+Running TC-002-026b - Last name - phonetic 1 ky tu (BVA min)
+Running TC-002-026c - Middle name 1 ky tu (BVA min)
+Running TC-002-026d - Alternate name 1 ky tu (BVA min)
+Running TC-002-027a - First name - phonetic 2 ky tu (BVA min+)
+Running TC-002-027b - Last name - phonetic 2 ky tu (BVA min+)
+Running TC-002-027c - Middle name 2 ky tu (BVA min+)
+Running TC-002-027d - Alternate name 2 ky tu (BVA min+)
+Running TC-002-028a - First name - phonetic 99 ky tu (BVA max-)
+Running TC-002-028b - Last name - phonetic 99 ky tu (BVA max-)
+Running TC-002-028c - Middle name 99 ky tu (BVA max-)
+Running TC-002-028d - Alternate name 99 ky tu (BVA max-)
+Running TC-002-028e - Email 99 ky tu (BVA max-)
+Running TC-002-029a - First name - phonetic 100 ky tu (BVA max)
+Running TC-002-029b - Last name - phonetic 100 ky tu (BVA max)
+Running TC-002-029c - Middle name 100 ky tu (BVA max)
+Running TC-002-029d - Alternate name 100 ky tu (BVA max)
+Running TC-002-029e - Email 100 ky tu (BVA max)
+Running TC-002-030a - First name - phonetic 101 ky tu (BVA max+)
+Running TC-002-030b - Last name - phonetic 101 ky tu (BVA max+)
+Running TC-002-030c - Middle name 101 ky tu (BVA max+)
+Running TC-002-030d - Alternate name 101 ky tu (BVA max+)
+Running TC-002-030e - Email 101 ky tu (BVA max+)
+Running TC-002-031a - ID number de trong (BVA min-)
+Running TC-002-031b - Institution de trong (BVA min-)
+Running TC-002-031c - Department de trong (BVA min-)
+Running TC-002-031d - Address de trong (BVA min-)
+Running TC-002-031e - MoodleNet profile de trong (BVA min-)
+Running TC-002-032a - ID number 1 ky tu (BVA min)
+Running TC-002-032b - Institution 1 ky tu (BVA min)
+Running TC-002-032c - Department 1 ky tu (BVA min)
+Running TC-002-032d - Address 1 ky tu (BVA min)
+Running TC-002-032e - MoodleNet profile 1 ky tu (BVA min)
+Running TC-002-033a - ID number 2 ky tu (BVA min+)
+Running TC-002-033b - Institution 2 ky tu (BVA min+)
+Running TC-002-033c - Department 2 ky tu (BVA min+)
+Running TC-002-033d - Address 2 ky tu (BVA min+)
+Running TC-002-033e - MoodleNet profile 2 ky tu (BVA min+)
+Running TC-002-034a - ID number 254 ky tu (BVA max-)
+Running TC-002-034b - Institution 254 ky tu (BVA max-)
+Running TC-002-034c - Department 254 ky tu (BVA max-)
+Running TC-002-034d - Address 254 ky tu (BVA max-)
+Running TC-002-034e - MoodleNet profile 254 ky tu (BVA max-)
+Running TC-002-035a - ID number 255 ky tu (BVA max)
+Running TC-002-035b - Institution 255 ky tu (BVA max)
+Running TC-002-035c - Department 255 ky tu (BVA max)
+Running TC-002-035d - Address 255 ky tu (BVA max)
+Running TC-002-035e - MoodleNet profile 255 ky tu (BVA max)
+Running TC-002-036a - ID number 256 ky tu (BVA max+)
+Running TC-002-036b - Institution 256 ky tu (BVA max+)
+Running TC-002-036c - Department 256 ky tu (BVA max+)
+Running TC-002-036d - Address 256 ky tu (BVA max+)
+Running TC-002-036e - MoodleNet profile 256 ky tu (BVA max+)
+Running TC-002-037a - Phone 1 de trong (BVA min-)
+Running TC-002-037b - Phone 2 de trong (BVA min-)
+Running TC-002-038a - Phone 1 1 so (BVA min)
+Running TC-002-038b - Phone 2 1 so (BVA min)
+Running TC-002-039a - Phone 1 2 so (BVA min+)
+Running TC-002-039b - Phone 2 2 so (BVA min+)
+Running TC-002-040a - Phone 1 19 so (BVA max-)
+Running TC-002-040b - Phone 2 19 so (BVA max-)
+Running TC-002-041a - Phone 1 20 so (BVA max)
+Running TC-002-041b - Phone 2 20 so (BVA max)
+Running TC-002-042a - Phone 1 21 so (BVA max+)
+Running TC-002-042b - Phone 2 21 so (BVA max+)
+Running TC-002-043 - Upload 1 anh (BVA max)
+Running TC-002-044 - Upload 2 anh (BVA max+)
+Running TC-002-045 - Tao user thanh cong voi du lieu hop le (UC main; DT R1)
+Running TC-002-046 - Username viet hoa
+Running TC-002-047 - Username chua ky tu khong hop le
+Running TC-002-048 - Username da ton tai
+Running TC-002-049 - Email sai dinh dang
+Running TC-002-050 - Email da duoc tai khoan khac su dung
+Running TC-002-051 - Create password bat - Suspended tat (DT R3)
+Running TC-002-052 - Create password bat - Suspended bat (DT R4)
+Running TC-002-053 - Create password tat - Suspended bat (DT R2)
+Running TC-002-054 - Phone chua ky tu khong hop le theo nghiep vu de xuat
+  test_add_new_user (__main__.TestAddNewUser.test_add_new_user) (tc_id='TC-002-054') ... FAIL
+Running TC-002-055 - Email trung khac kieu chu
+Running TC-002-056 - Tai tep .txt lam anh dai dien
+Running TC-002-057 - Tai anh vuot gioi han dung luong upload (201 MB > 200 MB)
+Running TC-002-058 - Nguoi khong co quyen truy cap Add a new user
+
+======================================================================
+FAIL: test_add_new_user (__main__.TestAddNewUser.test_add_new_user) (tc_id='TC-002-006')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\HCMUT\NAM 4\HK1\1. KIỂM TRA PHẦN MỀM\Project 3\project3\level1\test_F002_add_new_user.py", line 123, in test_add_new_user
+    self.run_test_case(row)
+  File "D:\HCMUT\NAM 4\HK1\1. KIỂM TRA PHẦN MỀM\Project 3\project3\level1\test_F002_add_new_user.py", line 172, in run_test_case
+    self.check_result(row, values, created, notes)
+  File "D:\HCMUT\NAM 4\HK1\1. KIỂM TRA PHẦN MỀM\Project 3\project3\level1\test_F002_add_new_user.py", line 195, in check_result
+    self.assertIn(part, actual, "[%s] Loi tai o '%s' mong doi: '%s', thuc te: '%s'%s"
+AssertionError: 'Maximum of 100 characters' not found in '' : [TC-002-006] Loi tai o 'username' mong doi: 'Maximum of 100 characters', thuc te: '' | Trang loi: Error writing to database
+More information about this error
+Continue
+
+======================================================================
+FAIL: test_add_new_user (__main__.TestAddNewUser.test_add_new_user) (tc_id='TC-002-054')
+----------------------------------------------------------------------
+Traceback (most recent call last):
+  File "D:\HCMUT\NAM 4\HK1\1. KIỂM TRA PHẦN MỀM\Project 3\project3\level1\test_F002_add_new_user.py", line 123, in test_add_new_user
+    self.run_test_case(row)
+  File "D:\HCMUT\NAM 4\HK1\1. KIỂM TRA PHẦN MỀM\Project 3\project3\level1\test_F002_add_new_user.py", line 172, in run_test_case
+    self.check_result(row, values, created, notes)
+  File "D:\HCMUT\NAM 4\HK1\1. KIỂM TRA PHẦN MỀM\Project 3\project3\level1\test_F002_add_new_user.py", line 232, in check_result
+    self.assertFalse(created, "[%s] User VAN duoc tao trong khi mong doi khong tao%s" % (tc, note))
+AssertionError: True is not false : [TC-002-054] User VAN duoc tao trong khi mong doi khong tao
+
+----------------------------------------------------------------------
+Ran 1 test in 6342.119s
+
+FAILED (failures=2)
