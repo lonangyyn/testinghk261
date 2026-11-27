@@ -184,24 +184,57 @@ class TestCreateCourse(MoodleBaseTest):
     def _set_category(self, category_name):
         if not category_name:
             return
-        box = self.driver.find_element(By.ID, "fitem_id_category")
-        # Xoa cac category dang duoc chon san (vd Category 1)
-        while True:
-            chips = box.find_elements(By.CSS_SELECTOR, ".form-autocomplete-selection span[role='option']")
-            if not chips:
+        WebDriverWait(self.driver, 15).until(
+            lambda d: d.execute_script(
+                "var b = document.getElementById('fitem_id_category');"
+                "if (!b) return false;"
+                "var arr = b.querySelector('.form-autocomplete-downarrow');"
+                "var sel = b.querySelector('.form-autocomplete-selection');"
+                "return !!(arr && sel && sel.innerText.trim().length > 0);"
+            )
+        )
+        # Xoa cac category dang duoc chon san (vd Category 1) bang JS tranh stale element khi Moodle re-render
+        for _ in range(10):
+            removed = self.driver.execute_script(
+                "var c = document.querySelector('#fitem_id_category .form-autocomplete-selection span[role=\"option\"]');"
+                "if (c) { c.click(); return true; }"
+                "return false;"
+            )
+            if not removed:
                 break
-            self.driver.execute_script("arguments[0].click();", chips[0])
-            time.sleep(0.2)
-        arrow = box.find_element(By.CSS_SELECTOR, ".form-autocomplete-downarrow")
-        self.driver.execute_script("arguments[0].click();", arrow)
-        time.sleep(0.3)
+            time.sleep(0.25)
+
         target = normalize_text(category_name)
-        for item in box.find_elements(By.CSS_SELECTOR, ".form-autocomplete-suggestions li[role='option']"):
-            if normalize_text(item.text) == target:
-                self.driver.execute_script("arguments[0].click();", item)
-                time.sleep(0.2)
-                return
-        raise ValueError("Khong tim thay category trong autocomplete: %s" % category_name)
+        WebDriverWait(self.driver, 10).until(
+            lambda d: d.execute_script(
+                "var b = document.getElementById('fitem_id_category');"
+                "var sug = b.querySelector('.form-autocomplete-suggestions');"
+                "var opts = b.querySelectorAll('.form-autocomplete-suggestions li[role=\"option\"]');"
+                "if (!sug || opts.length === 0) {"
+                "  var arr = b.querySelector('.form-autocomplete-downarrow');"
+                "  if (arr) arr.click();"
+                "  return false;"
+                "}"
+                "return true;"
+            )
+        )
+        clicked = self.driver.execute_script(
+            "var target = arguments[0];"
+            "var norm = function(s){ return (s || '').replace(/\\u00a0/g, ' ').replace(/\\u200e/g, '').replace(/\\s+/g, ' ').trim(); };"
+            "var opts = document.querySelectorAll('#fitem_id_category .form-autocomplete-suggestions li[role=\"option\"]');"
+            "for (var i = 0; i < opts.length; i++) {"
+            "  if (norm(opts[i].innerText) === target) { opts[i].click(); return true; }"
+            "}"
+            "return false;",
+            target,
+        )
+        if not clicked:
+            raise ValueError("Khong tim thay category trong autocomplete: %s" % category_name)
+        WebDriverWait(self.driver, 10).until(
+            lambda d: target in normalize_text(
+                d.find_element(By.CSS_SELECTOR, "#fitem_id_category .form-autocomplete-selection").text
+            )
+        )
 
     def _ensure_preconditions(self):
         if TestCreateCourse._preconditions_ready:
@@ -314,6 +347,14 @@ class TestCreateCourse(MoodleBaseTest):
                 self.verify_expected(expected, tc_id)
                 # Moodle 5.x khong hien ten category tren course/view.php -> kiem tra lai trong course edit settings
                 self.open("/course/edit.php?id=%s" % created_id)
+                WebDriverWait(self.driver, 15).until(
+                    lambda d: d.execute_script(
+                        "var s = document.querySelector('#fitem_id_category .form-autocomplete-selection');"
+                        "if (!s) return false;"
+                        "var t = s.innerText.trim();"
+                        "return t.length > 0 && t.indexOf('No selection') === -1;"
+                    )
+                )
                 sel_text = self.driver.find_element(
                     By.CSS_SELECTOR, "#fitem_id_category .form-autocomplete-selection"
                 ).text
@@ -363,64 +404,92 @@ class TestCreateCourse(MoodleBaseTest):
 
     def test_create_course(self):
         self._ensure_preconditions()
+        print("\n" + "=" * 76)
+        print("Level 1 - Data-Driven Testing (Feature 001: Create Course)")
+        print("=" * 76)
+
+        passed = 0
+        skipped = 0
+        failed = 0
+        start_all = time.perf_counter()
 
         for row in read_data(DATA_FILE):
             with self.subTest(tc_id=row["tc_id"]):
-                print("Running", row["tc_id"], "-", row["tc_name"])
-                vals = {k: expand_value(v) for k, v in row.items()}
-                mode = (row.get("verify_mode") or "").strip()
+                tc_start = time.perf_counter()
+                status_label = "FAIL"
+                print("Running %-10s - %-50s" % (row["tc_id"], row["tc_name"][:50]), end=" ", flush=True)
+                try:
+                    vals = {k: expand_value(v) for k, v in row.items()}
+                    mode = (row.get("verify_mode") or "").strip()
 
-                self.open(COURSE_EDIT_URL)
-                time.sleep(0.5)
-
-                if vals.get("expand_all").lower() == "yes":
-                    self._expand_all()
-
-                # Kiem tra cac truong da bi go bo tren Moodle 5.x (vd id_numsections, id_role_3)
-                if vals.get("num_sections") and not self._has_element(By.ID, "id_numsections"):
-                    self.skipTest("Moodle 5.x khong con id_numsections tren form Add a new course")
-                if vals.get("role_teacher") and not self._has_element(By.ID, "id_role_3"):
-                    self.skipTest("Moodle 5.x khong con id_role_3 tren form Add a new course")
-
-                self.type_text(By.ID, "id_fullname", vals["full_name"])
-                self.type_text(By.ID, "id_shortname", vals["short_name"])
-                if vals.get("id_number"):
-                    self.type_text(By.ID, "id_idnumber", vals["id_number"])
-                if vals.get("category"):
-                    self._set_category(vals["category"])
-                if vals.get("visibility"):
-                    self._select_normalized(By.ID, "id_visible", vals["visibility"])
-
-                self.set_date("startdate", vals.get("start_date", ""))
-                self.set_date("enddate", vals.get("end_date", ""))
-
-                if vals.get("format"):
-                    self._select_format(vals["format"])
-                if vals.get("num_sections"):
-                    self._select_normalized(By.ID, "id_numsections", vals["num_sections"])
-                if vals.get("course_layout"):
-                    self._select_normalized(By.ID, "id_coursedisplay", vals["course_layout"])
-                if vals.get("force_lang"):
-                    self._select_normalized(By.ID, "id_lang", vals["force_lang"])
-                if vals.get("news_items"):
-                    self._select_normalized(By.ID, "id_newsitems", vals["news_items"])
-                if vals.get("show_grades"):
-                    self._select_normalized(By.ID, "id_showgrades", vals["show_grades"])
-                if vals.get("max_bytes"):
-                    self._select_normalized(By.ID, "id_maxbytes", vals["max_bytes"])
-                if vals.get("enable_completion"):
-                    self._select_normalized(By.ID, "id_enablecompletion", vals["enable_completion"])
-                if vals.get("group_mode"):
-                    self._select_normalized(By.ID, "id_groupmode", vals["group_mode"])
-                if vals.get("role_teacher"):
-                    self.type_text(By.ID, "id_role_3", vals["role_teacher"])
-
-                # Voi max_len_* thi kiem tra truc tiep gia tri input truoc khi submit
-                if not (mode.startswith("max_len_short:") or mode.startswith("max_len_id:")):
-                    self._safe_click(By.ID, BUTTONS[row["button"]])
+                    self.open(COURSE_EDIT_URL)
                     time.sleep(0.5)
 
-                self._verify_and_cleanup(row, vals)
+                    if vals.get("expand_all").lower() == "yes":
+                        self._expand_all()
+
+                    # Kiem tra cac truong da bi go bo tren Moodle 5.x (vd id_numsections, id_role_3)
+                    if vals.get("num_sections") and not self._has_element(By.ID, "id_numsections"):
+                        self.skipTest("Moodle 5.x khong con id_numsections tren form Add a new course")
+                    if vals.get("role_teacher") and not self._has_element(By.ID, "id_role_3"):
+                        self.skipTest("Moodle 5.x khong con id_role_3 tren form Add a new course")
+
+                    self.type_text(By.ID, "id_fullname", vals["full_name"])
+                    self.type_text(By.ID, "id_shortname", vals["short_name"])
+                    if vals.get("id_number"):
+                        self.type_text(By.ID, "id_idnumber", vals["id_number"])
+                    if vals.get("category"):
+                        self._set_category(vals["category"])
+                    if vals.get("visibility"):
+                        self._select_normalized(By.ID, "id_visible", vals["visibility"])
+
+                    self.set_date("startdate", vals.get("start_date", ""))
+                    self.set_date("enddate", vals.get("end_date", ""))
+
+                    if vals.get("format"):
+                        self._select_format(vals["format"])
+                    if vals.get("num_sections"):
+                        self._select_normalized(By.ID, "id_numsections", vals["num_sections"])
+                    if vals.get("course_layout"):
+                        self._select_normalized(By.ID, "id_coursedisplay", vals["course_layout"])
+                    if vals.get("force_lang"):
+                        self._select_normalized(By.ID, "id_lang", vals["force_lang"])
+                    if vals.get("news_items"):
+                        self._select_normalized(By.ID, "id_newsitems", vals["news_items"])
+                    if vals.get("show_grades"):
+                        self._select_normalized(By.ID, "id_showgrades", vals["show_grades"])
+                    if vals.get("max_bytes"):
+                        self._select_normalized(By.ID, "id_maxbytes", vals["max_bytes"])
+                    if vals.get("enable_completion"):
+                        self._select_normalized(By.ID, "id_enablecompletion", vals["enable_completion"])
+                    if vals.get("group_mode"):
+                        self._select_normalized(By.ID, "id_groupmode", vals["group_mode"])
+                    if vals.get("role_teacher"):
+                        self.type_text(By.ID, "id_role_3", vals["role_teacher"])
+
+                    # Voi max_len_* thi kiem tra truc tiep gia tri input truoc khi submit
+                    if not (mode.startswith("max_len_short:") or mode.startswith("max_len_id:")):
+                        self._safe_click(By.ID, BUTTONS[row["button"]])
+                        time.sleep(0.5)
+
+                    self._verify_and_cleanup(row, vals)
+                    status_label = "PASS"
+                    passed += 1
+                except unittest.SkipTest:
+                    status_label = "SKIP"
+                    skipped += 1
+                    raise
+                except Exception:
+                    failed += 1
+                    raise
+                finally:
+                    print("[%s | %5.2fs]" % (status_label, time.perf_counter() - tc_start), flush=True)
+
+        total_time = time.perf_counter() - start_all
+        print("=" * 76)
+        print("Level 1 Summary: %d passed, %d skipped, %d failed (Total: %d in %.2fs)" %
+              (passed, skipped, failed, passed + skipped + failed, total_time))
+        print("=" * 76)
 
 
 if __name__ == "__main__":

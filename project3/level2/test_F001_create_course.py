@@ -193,23 +193,62 @@ class TestCreateCourseLevel2(MoodleBaseTest):
                     return
             raise ValueError("Khong tim thay lua chon: %s" % value)
         elif kind == "autocomplete":
-            box = self.driver.find_element(loc["by"], loc["value"])
-            while True:
-                chips = box.find_elements(By.CSS_SELECTOR, ".form-autocomplete-selection span[role='option']")
-                if not chips:
+            WebDriverWait(self.driver, 15).until(
+                lambda d: d.execute_script(
+                    "var b = arguments[0];"
+                    "var arr = b.querySelector('.form-autocomplete-downarrow');"
+                    "var sel = b.querySelector('.form-autocomplete-selection');"
+                    "return !!(arr && sel && sel.innerText.trim().length > 0);",
+                    self.driver.find_element(loc["by"], loc["value"]),
+                )
+            )
+            for _ in range(10):
+                removed = self.driver.execute_script(
+                    "var b = arguments[0];"
+                    "var c = b.querySelector('.form-autocomplete-selection span[role=\"option\"]');"
+                    "if (c) { c.click(); return true; }"
+                    "return false;",
+                    self.driver.find_element(loc["by"], loc["value"]),
+                )
+                if not removed:
                     break
-                self.driver.execute_script("arguments[0].click();", chips[0])
-                time.sleep(0.2)
-            arrow = box.find_element(By.CSS_SELECTOR, ".form-autocomplete-downarrow")
-            self.driver.execute_script("arguments[0].click();", arrow)
-            time.sleep(0.3)
+                time.sleep(0.25)
+
             target = normalize_text(value)
-            for item in box.find_elements(By.CSS_SELECTOR, ".form-autocomplete-suggestions li[role='option']"):
-                if normalize_text(item.text) == target:
-                    self.driver.execute_script("arguments[0].click();", item)
-                    time.sleep(0.2)
-                    return
-            raise ValueError("Khong tim thay gia tri autocomplete: %s" % value)
+            WebDriverWait(self.driver, 10).until(
+                lambda d: d.execute_script(
+                    "var b = arguments[0];"
+                    "var sug = b.querySelector('.form-autocomplete-suggestions');"
+                    "var opts = b.querySelectorAll('.form-autocomplete-suggestions li[role=\"option\"]');"
+                    "if (!sug || opts.length === 0) {"
+                    "  var arr = b.querySelector('.form-autocomplete-downarrow');"
+                    "  if (arr) arr.click();"
+                    "  return false;"
+                    "}"
+                    "return true;",
+                    self.driver.find_element(loc["by"], loc["value"]),
+                )
+            )
+            clicked = self.driver.execute_script(
+                "var b = arguments[0], target = arguments[1];"
+                "var norm = function(s){ return (s || '').replace(/\\u00a0/g, ' ').replace(/\\u200e/g, '').replace(/\\s+/g, ' ').trim(); };"
+                "var opts = b.querySelectorAll('.form-autocomplete-suggestions li[role=\"option\"]');"
+                "for (var i = 0; i < opts.length; i++) {"
+                "  if (norm(opts[i].innerText) === target) { opts[i].click(); return true; }"
+                "}"
+                "return false;",
+                self.driver.find_element(loc["by"], loc["value"]),
+                target,
+            )
+            if not clicked:
+                raise ValueError("Khong tim thay gia tri autocomplete: %s" % value)
+            WebDriverWait(self.driver, 10).until(
+                lambda d: target in normalize_text(
+                    d.find_element(loc["by"], loc["value"]).find_element(
+                        By.CSS_SELECTOR, ".form-autocomplete-selection"
+                    ).text
+                )
+            )
 
     def _ensure_preconditions(self, locators, base_form_url):
         if TestCreateCourseLevel2._preconditions_ready:
@@ -364,6 +403,12 @@ class TestCreateCourseLevel2(MoodleBaseTest):
                 v_loc_name = (raw_row.get("verify_locator") or "").strip()
                 if v_loc_name:
                     v_loc = locators[v_loc_name]
+                    if v_loc_name == "category_selection":
+                        WebDriverWait(self.driver, 15).until(
+                            lambda d: (
+                                lambda t: len(t) > 0 and "No selection" not in t
+                            )(normalize_text(d.find_element(v_loc["by"], v_loc["value"]).text))
+                        )
                     text = self.driver.find_element(v_loc["by"], v_loc["value"]).text
                     for part in expected.split("|"):
                         if part.strip():
@@ -392,10 +437,40 @@ class TestCreateCourseLevel2(MoodleBaseTest):
         rows = read_data(DATA_FILE)
         if rows:
             self._ensure_preconditions(locators, rows[0]["url"])
+
+        print("\n" + "=" * 76)
+        print("Level 2 - Data-Driven with Locators (Feature 001: Create Course)")
+        print("=" * 76)
+
+        passed = 0
+        skipped = 0
+        failed = 0
+        start_all = time.perf_counter()
+
         for row in rows:
             with self.subTest(tc_id=row["tc_id"]):
-                print("Running", row["tc_id"], "-", row["tc_name"])
-                self._run_level2_row(row, locators)
+                tc_start = time.perf_counter()
+                status_label = "FAIL"
+                print("Running %-10s - %-50s" % (row["tc_id"], row["tc_name"][:50]), end=" ", flush=True)
+                try:
+                    self._run_level2_row(row, locators)
+                    status_label = "PASS"
+                    passed += 1
+                except unittest.SkipTest:
+                    status_label = "SKIP"
+                    skipped += 1
+                    raise
+                except Exception:
+                    failed += 1
+                    raise
+                finally:
+                    print("[%s | %5.2fs]" % (status_label, time.perf_counter() - tc_start), flush=True)
+
+        total_time = time.perf_counter() - start_all
+        print("=" * 76)
+        print("Level 2 Summary: %d passed, %d skipped, %d failed (Total: %d in %.2fs)" %
+              (passed, skipped, failed, passed + skipped + failed, total_time))
+        print("=" * 76)
 
 
 if __name__ == "__main__":

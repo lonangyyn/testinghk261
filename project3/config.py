@@ -5,11 +5,11 @@ BASE_URL = "http://127.0.0.1:9501"
 
 # Tai khoan admin (dung cho Create Course, Add New User)
 ADMIN_USER = "admin"
-ADMIN_PASS = "CHANGE_ME"
+ADMIN_PASS = "admin"
 
 # Tai khoan teacher (dung cho Assignment, Quiz, Forum)
 TEACHER_USER = "shared_teacher"
-TEACHER_PASS = "CHANGE_ME"
+TEACHER_PASS = "123456"
 
 # ID cua course dung de test (xem tren URL: /course/view.php?id=...)
 COURSE_ID_SHARED = 2   # TODO: "Shared Sample Course" - Assignment, Quiz
