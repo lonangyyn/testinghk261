@@ -1,6 +1,51 @@
-tc_id,tc_name,full_name,short_name,id_number,start_date,end_date,button,expected_result
-TC-001-001,ECP - Tao khoa hoc voi du lieu hop le,cc_course_001,cc_001_{RAND},,,,save_display,cc_course_001
-TC-001-002,ECP - De trong Full name,,cc_002_{RAND},,,,save_display,Missing full name
-TC-001-004,ECP - De trong Short name,cc_course_004,,,,,save_display,Missing short name
-TC-001-005,ECP - Short name trung voi khoa da co,cc_course_005,cc_dup,,,,save_display,Short name is already used for another course
-TC-001-016,BVA - Full name dai 1 ky tu,a,cc_016_{RAND},,,,save_display,cc_016_
+﻿tc_id,tc_name,full_name,short_name,id_number,category,visibility,start_date,end_date,expand_all,format,num_sections,course_layout,force_lang,news_items,show_grades,max_bytes,enable_completion,group_mode,role_teacher,second_short_name,verify_mode,button,expected_result
+TC-001-001,ECP - Tao khoa hoc voi du lieu hop le,cc_course_001,cc_001_{RAND},,,,,,,,,,,,,,,,,,course_created,save_display,cc_course_001
+TC-001-002,ECP - De trong Full name,{EMPTY},cc_002_{RAND},,,,,,,,,,,,,,,,,,,save_display,Missing full name
+TC-001-003,ECP - Full name chi gom dau cach,{ *3},cc_003_{RAND},,,,,,,,,,,,,,,,,,course_created,save_display,!Missing full name
+TC-001-004,ECP - De trong Short name,cc_course_004,{EMPTY},,,,,,,,,,,,,,,,,,,save_display,Missing short name
+TC-001-005,ECP - Short name trung voi khoa da co,cc_course_005,cc_dup,,,,,,,,,,,,,,,,,,,save_display,Short name is already used for another course (cc_dup course)
+TC-001-006,ECP - De trong ca Full name va Short name,{EMPTY},{EMPTY},,,,,,,,,,,,,,,,,,,save_display,Missing full name|Missing short name
+TC-001-007,ECP - ID number trung voi khoa da co,cc_course_007,cc_007_{RAND},cc_dup_id,,,,,,,,,,,,,,,,,,save_display,ID number is already used for another course (cc_dup course)
+TC-001-008,ECP - ID number hop le va duy nhat,cc_course_008,cc_008_{RAND},cc_id_008_{RAND},,,,,,,,,,,,,,,,,course_created,save_display,cc_course_008
+TC-001-009,ECP - Dat Course visibility = Hide,cc_course_009,cc_009_{RAND},,,Hide,,,,,,,,,,,,,,,hidden_in_mgmt,save_display,cc_course_009
+TC-001-010,ECP - Tat ngay ket thuc,cc_course_010,cc_010_{RAND},,,,,off,,,,,,,,,,,,,course_created,save_display,cc_course_010
+TC-001-011,ECP - Ngay ket thuc sau ngay bat dau,cc_course_011,cc_011_{RAND},,,,15/01/2027 10:00,15/01/2028 10:00,,,,,,,,,,,,,course_created,save_display,cc_course_011
+TC-001-012,ECP - Ngay ket thuc truoc ngay bat dau,cc_course_012,cc_012_{RAND},,,,15/01/2027 10:00,14/01/2027 10:00,,,,,,,,,,,,,,save_display,The course end date must be after the start date.
+TC-001-013,ECP - Chon category khac (cc_cat),cc_course_013,cc_013_{RAND},,cc_cat,,,,,,,,,,,,,,,,in_category:cc_cat,save_display,cc_course_013
+TC-001-014,ECP - Full name co tieng Viet co dau,cc Khóa học Kiểm thử,cc_014_{RAND},,,,,,,,,,,,,,,,,,course_created,save_display,cc Khóa học Kiểm thử
+TC-001-015,ECP - Full name chua ky tu dac biet,"cc <b>x</b> & ""q""",cc_015_{RAND},,,,,,,,,,,,,,,,,,escaped_title,save_display,"cc x & ""q"""
+TC-001-016,BVA - Full name dai 1 ky tu,a,cc_016_{RAND},,,,,,,,,,,,,,,,,,course_created,save_display,a
+TC-001-017,BVA - Full name dai 254 ky tu,{a*254},cc_017_{RAND},,,,,,,,,,,,,,,,,,course_created,save_display,{a*254}
+TC-001-018,BVA - Full name dai 255 ky tu (Moodle maxlength=1333),{a*255},cc_018_{RAND},,,,,,,,,,,,,,,,,,course_created,save_display,{a*255}
+TC-001-019,BVA - Short name dai 1 ky tu,cc_course_019,{CHAR1},,,,,,,,,,,,,,,,,,course_created,save_display,cc_course_019
+TC-001-020,BVA - Short name dai 255 ky tu,cc_course_020,{b*250}{RAND},,,,,,,,,,,,,,,,,,course_created,save_display,cc_course_020
+TC-001-021,BVA - Short name dai 256 ky tu (maxlength=255),cc_course_021,{b*251}{RAND},,,,,,,,,,,,,,,,,,max_len_short:255,save_display,cc_course_021
+TC-001-022,BVA - ID number dai 100 ky tu,cc_course_022,cc_022_{RAND},{c*95}{RAND},,,,,,,,,,,,,,,,,course_created,save_display,cc_course_022
+TC-001-023,BVA - ID number dai 101 ky tu (maxlength=100),cc_course_023,cc_023_{RAND},{c*96}{RAND},,,,,,,,,,,,,,,,,max_len_id:100,save_display,cc_course_023
+TC-001-024,BVA - Ngay ket thuc bang ngay bat dau,cc_course_024,cc_024_{RAND},,,,15/01/2027 10:00,15/01/2027 10:00,,,,,,,,,,,,,course_created,save_display,cc_course_024
+TC-001-025,BVA - Ngay ket thuc truoc ngay bat dau 1 phut,cc_course_025,cc_025_{RAND},,,,15/01/2027 10:00,15/01/2027 09:59,,,,,,,,,,,,,,save_display,The course end date must be after the start date.
+TC-001-026,BVA - Ngay ket thuc sau ngay bat dau 1 phut,cc_course_026,cc_026_{RAND},,,,15/01/2027 10:00,15/01/2027 10:01,,,,,,,,,,,,,course_created,save_display,cc_course_026
+TC-001-027,BVA - Number of sections = 0,cc_course_027,cc_027_{RAND},,,,,,yes,,0,,,,,,,,,,course_created,save_display,cc_course_027
+TC-001-028,BVA - Number of sections = 1,cc_course_028,cc_028_{RAND},,,,,,yes,,1,,,,,,,,,,course_created,save_display,cc_course_028
+TC-001-029,BVA - Number of sections = 51,cc_course_029,cc_029_{RAND},,,,,,yes,,51,,,,,,,,,,course_created,save_display,cc_course_029
+TC-001-030,BVA - Number of sections = 52,cc_course_030,cc_030_{RAND},,,,,,yes,,52,,,,,,,,,,course_created,save_display,cc_course_030
+TC-001-031,BVA - Number of announcements = 0,cc_course_031,cc_031_{RAND},,,,,,yes,,,,,0,,,,,,,course_created,save_display,cc_course_031
+TC-001-032,BVA - Number of announcements = 1,cc_course_032,cc_032_{RAND},,,,,,yes,,,,,1,,,,,,,course_created,save_display,cc_course_032
+TC-001-033,BVA - Number of announcements = 9,cc_course_033,cc_033_{RAND},,,,,,yes,,,,,9,,,,,,,course_created,save_display,cc_course_033
+TC-001-034,BVA - Number of announcements = 10,cc_course_034,cc_034_{RAND},,,,,,yes,,,,,10,,,,,,,course_created,save_display,cc_course_034
+TC-001-035,DT - Full name trong va ngay ket thuc sai,{EMPTY},cc_035_{RAND},,,,15/01/2027 10:00,14/01/2027 10:00,,,,,,,,,,,,,,save_display,Missing full name
+TC-001-036,DT - Short name trung va ngay ket thuc sai,cc_course_036,cc_dup,,,,15/01/2027 10:00,14/01/2027 10:00,,,,,,,,,,,,,,save_display,Short name is already used for another course (cc_dup course)|The course end date must be after the start date.
+TC-001-037,DT - Ca hai o ten trong va ngay ket thuc sai,{EMPTY},{EMPTY},,,,15/01/2027 10:00,14/01/2027 10:00,,,,,,,,,,,,,,save_display,Missing full name|Missing short name
+TC-001-038,UC - Huy tao khoa hoc (Cancel),cc_course_038,cc_038_{RAND},,,,,,,,,,,,,,,,,,cancelled,cancel,
+TC-001-039,UC - Sua loi thieu short name roi tao thanh cong,cc_course_039,{EMPTY},,,,,,,,,,,,,,,,,cc_039_{RAND},fix_and_resubmit,save_display,cc_course_039
+TC-001-040,UC - Khoa moi xuat hien trong danh sach quan ly,cc_course_040,cc_040_{RAND},,,,,,,,,,,,,,,,,,verify_mgmt,save_display,cc_course_040
+TC-001-041,ECP - Chon dinh dang Weekly sections,cc_course_041,cc_041_{RAND},,,,,,yes,Weekly sections,,,,,,,,,,,course_created,save_display,cc_course_041
+TC-001-042,ECP - Chon dinh dang Single activity,cc_course_042,cc_042_{RAND},,,,,,yes,Single activity,,,,,,,,,,,course_created,save_display,cc_course_042
+TC-001-043,ECP - Bo cuc hien thi mot muc moi trang,cc_course_043,cc_043_{RAND},,,,,,yes,,,Show one section per page,,,,,,,,,course_created,save_display,cc_course_043
+TC-001-044,ECP - Bat buoc ngon ngu hien thi tieng Anh,cc_course_044,cc_044_{RAND},,,,,,yes,,,,English (en),,,,,,,,course_created,save_display,cc_course_044
+TC-001-045,ECP - An so diem doi voi hoc vien,cc_course_045,cc_045_{RAND},,,,,,yes,,,,,,No,,,,,,course_created,save_display,cc_course_045
+TC-001-046,ECP - Gioi han dung luong tai tep len (2 MB),cc_course_046,cc_046_{RAND},,,,,,yes,,,,,,,2 MB,,,,,course_created,save_display,cc_course_046
+TC-001-047,ECP - Tat theo doi tien do hoan thanh,cc_course_047,cc_047_{RAND},,,,,,yes,,,,,,,,No,,,,course_created,save_display,cc_course_047
+TC-001-048,ECP - Cau hinh che do nhom rieng biet,cc_course_048,cc_048_{RAND},,,,,,yes,,,,,,,,,Separate groups,,,course_created,save_display,cc_course_048
+TC-001-049,ECP - Doi ten hien thi vai tro Teacher,cc_course_049,cc_049_{RAND},,,,,,yes,,,,,,,,,,Giảng viên,,course_created,save_display,cc_course_049
+TC-001-050,Navigation - Luu khoa hoc va tro ve trang quan ly,cc_course_050,cc_050_{RAND},,,,,,,,,,,,,,,,,,save_return_mgmt,save_return,cc_course_050

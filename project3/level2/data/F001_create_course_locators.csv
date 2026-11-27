@@ -1,10 +1,26 @@
 name,by,value,type
+expand_all,css,a.collapseexpand,expand
 full_name,id,id_fullname,text
 short_name,id,id_shortname,text
 id_number,id,id_idnumber,text
+category,id,fitem_id_category,autocomplete
 visibility,id,id_visible,select
 start_date,id,startdate,date
 end_date,id,enddate,date
+format,id,fitem_id_format,choicedropdown
+activity_type,id,id_activitytype,select
+num_sections,id,id_numsections,optional_select
+course_layout,id,id_coursedisplay,select
+force_lang,id,id_lang,select
+news_items,id,id_newsitems,select
+show_grades,id,id_showgrades,select
+max_bytes,id,id_maxbytes,select
+enable_completion,id,id_enablecompletion,select
+group_mode,id,id_groupmode,select
+role_teacher,id,id_role_3,optional_text
+course_title,css,#page-header h1,verify_target
+category_selection,css,#fitem_id_category .form-autocomplete-selection,verify_target
+course_item,css,li.listitem-course,verify_target
 save_display,id,id_saveanddisplay,button
 save_return,id,id_saveandreturn,button
 cancel,id,id_cancel,button
